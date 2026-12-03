@@ -17,13 +17,15 @@ export default function Header({ home = false }: { home?: boolean }) {
         Vuelo
       </HomeLink>
       {home && (
-        <nav aria-label="Main">
-          {links.map(([href, label]) => (
-            <a key={href} href={href}>{label}</a>
-          ))}
-        </nav>
+        <>
+          <nav aria-label="Main">
+            {links.map(([href, label]) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+          </nav>
+          <a className="btn dark small" href="#get">Get the app ↗</a>
+        </>
       )}
-      <a className="btn dark small" href={home ? "#get" : "/#get"}>Get the app ↗</a>
     </header>
   );
 }
