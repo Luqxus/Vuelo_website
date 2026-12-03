@@ -64,8 +64,6 @@ a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid va
 .peach { background:#fff0ea; } .lav { background:#d5d3fa; }
 .idcard { height:220px; margin-top:auto; overflow:hidden; padding:6px 18px 0; border-radius:8px; background:radial-gradient(ellipse at 80% 100%,#ffd9c7,transparent 60%),#e4e0fc; -webkit-mask:linear-gradient(#000 80%,transparent); mask:linear-gradient(#000 80%,transparent); }
 .idcard .shot { border-radius:12px; margin-top:8px; box-shadow:0 10px 26px #2d1c7a33; }
-.bars3 { flex:1; display:flex; align-items:flex-end; justify-content:space-around; }
-.bars3 span { width:34px; height:var(--h); border-radius:6px; background:linear-gradient(#ffd9c7 0 18%,#cfcbfb 18% 48%,#5b45f0 48%); }
 
 .band { background:#f6f4fe; padding-bottom:0; }
 .around { display:grid; grid-template-columns:1fr 330px 1fr; gap:24px; text-align:left; align-items:end; }
@@ -80,7 +78,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid va
 .block h3 { font-size:clamp(1.4rem,2.6vw,1.8rem); font-weight:600; margin-bottom:14px; }
 .block p { font-size:.85rem; max-width:360px; margin-bottom:34px; }
 .flip > div:first-child { order:2; }
-.pink { background:#fdf0fd; } .cream { background:#fff3ee; } .lilac { background:#f5f2fd; }
+.pink { background:#fdf0fd; } .cream { background:#fff3ee; }
 .slab { justify-self:center; width:230px; height:240px; overflow:hidden; background:#fff; border:1px solid #d9c9f5; border-radius:12px; box-shadow:-9px 0 0 #6b2f86,0 24px 40px #4b2c8022; transform:perspective(900px) rotateY(-7deg); }
 .slab .shot { margin-top:-34px; }
 .slab.id { height:300px; }
@@ -167,8 +165,6 @@ footer p { font-size:.8rem; margin-top:8px; max-width:320px; }
 .from-left:not(.in) { opacity:0; translate:-60px 0; }
 .from-right:not(.in) { opacity:0; translate:60px 0; }
 .focus:not(.in) { opacity:0; filter:blur(10px); }
-.grow { transform-origin:bottom; }
-.grow:not(.in) { scale:1 0; }
 .wipe { clip-path:inset(0); }
 .wipe:not(.in) { clip-path:inset(100% 0 0 0); }
 .word { display:inline-block; white-space:nowrap; }

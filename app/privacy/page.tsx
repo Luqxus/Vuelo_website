@@ -14,7 +14,7 @@ const privacyPage = {
     },
     {
       "heading": "How it is used",
-      "body": "Tickets are stored on your device and in your account, so they appear on all your devices. Passports are encrypted before they are saved. Reading a passport and finding the face on it happen on your device. Flight status is requested from a flight data provider using the flight number and date only. Flight deals are requested from Travelpayouts using the cities and dates you search."
+      "body": "Tickets are stored on your device and in your account, so they appear on all your devices. Passports are encrypted before they are saved. Reading a passport and finding the face on it happen on your device. Flight status is requested from a flight data provider using the flight number and date only."
     },
     {
       "heading": "Deleting your data",
