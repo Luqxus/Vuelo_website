@@ -182,3 +182,8 @@ footer p { font-size:.8rem; margin-top:8px; max-width:320px; }
 .glow { background:radial-gradient(circle at var(--drift) 0,#d63cf5,transparent 45%),radial-gradient(circle at calc(100% - var(--drift)) 0,#ffb35c,transparent 45%),radial-gradient(circle at 0 calc(45% + var(--drift) / 2),#4b2cf5,transparent 45%),radial-gradient(circle at 100% calc(75% - var(--drift) / 1.5),#ff9a4a,transparent 45%),#e6dcfb; animation:drift 6s ease-in-out infinite alternate; }
 @keyframes drift { to { --drift:75%; } }
 @media (prefers-reduced-motion:reduce) { .btn, .plan, .glow { animation:none !important; } }
+
+/* Paper has no scrolling, so print everything in its final place */
+@media print {
+  .anim, .anim .letter { opacity:1 !important; translate:none !important; scale:none !important; filter:none !important; clip-path:none !important; transition:none !important; }
+}

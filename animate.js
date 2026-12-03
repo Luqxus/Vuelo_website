@@ -59,6 +59,25 @@
   add('footer > div:first-child', 'rise', 0);
   add('.wordmark', 'focus', 0, 200);
 
+  const reveal = (i, delay) => {
+    const [{ el }] = pending.splice(i, 1);
+    el.classList.add('in');
+    // Hand the element back to its own styles once it has arrived
+    setTimeout(() => {
+      el.classList.remove('anim', 'in', 'rise', 'lift', 'from-left', 'from-right', 'focus', 'grow', 'wipe', 'spell');
+    }, delay + 1100);
+  };
+
+  // Keyboard focus can land on something still hidden: show it, and whatever hides around it, at once
+  addEventListener('focusin', ({ target }) => {
+    for (let i = pending.length - 1; i >= 0; i--) {
+      const { el } = pending[i];
+      if (!el.contains(target)) continue;
+      el.style.setProperty('--d', '0ms');
+      reveal(i, 0);
+    }
+  });
+
   const show = () => {
     const line = innerHeight * 0.9;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -66,12 +85,7 @@
       const { el, delay } = pending[i];
       // Layout position, not IntersectionObserver: a fully clipped element never counts as intersecting
       if (!atEnd && el.getBoundingClientRect().top > line) continue;
-      pending.splice(i, 1);
-      el.classList.add('in');
-      // Hand the element back to its own styles once it has arrived
-      setTimeout(() => {
-        el.classList.remove('anim', 'in', 'rise', 'lift', 'from-left', 'from-right', 'focus', 'grow', 'wipe', 'spell');
-      }, delay + 1100);
+      reveal(i, delay);
     }
     // The large word behind the hero drifts slower than the page
     const ghost = document.querySelector('.ghostword');
