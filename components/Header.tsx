@@ -1,4 +1,4 @@
-import Link from "next/link";
+import HomeLink from "./HomeLink";
 
 const links = [
   ["#top", "Home"],
@@ -12,10 +12,10 @@ const links = [
 export default function Header({ home = false }: { home?: boolean }) {
   return (
     <header className="nav wrap">
-      <Link className="brand" href="/">
+      <HomeLink home={home} className="brand">
         <img src="/logo.svg" alt="" width="28" height="28" />
         Vuelo
-      </Link>
+      </HomeLink>
       {home && (
         <nav aria-label="Main">
           {links.map(([href, label]) => (

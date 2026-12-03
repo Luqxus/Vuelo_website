@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // Scroll-in animations. Without JavaScript, or with reduced motion, the page is simply static.
 function animate(): () => void {
@@ -107,9 +107,22 @@ function animate(): () => void {
   };
 }
 
+declare global {
+  interface Window {
+    animLate?: boolean;
+  }
+}
+
 export default function ScrollAnimations() {
-  useEffect(() => {
-    const stop = matchMedia("(prefers-reduced-motion: reduce)").matches ? undefined : animate();
+  // Kept for this visit: development runs the effect twice, and both runs must decide the same
+  const skipRef = useRef<boolean>(undefined);
+
+  // Before the paint, so arriving from another page never shows the content and then hides it
+  useLayoutEffect(() => {
+    const skip = (skipRef.current ??= window.animLate || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // Only the load that was late goes without; later visits animate
+    window.animLate = false;
+    const stop = skip ? undefined : animate();
     // The hidden states are in place, so the page held back by the layout's script can show
     document.documentElement.classList.remove("anim-pending");
     return stop;

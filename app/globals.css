@@ -186,6 +186,7 @@ footer p { font-size:.8rem; margin-top:8px; max-width:320px; }
 /* Paper has no scrolling, so print everything in its final place */
 @media print {
   .anim, .anim .letter { opacity:1 !important; translate:none !important; scale:none !important; filter:none !important; clip-path:none !important; transition:none !important; }
+  .anim-pending .home { opacity:1 !important; }
 }
 
 /* The home page waits for its scroll animations to be set up, so nothing shows and then hides again */

@@ -7,8 +7,9 @@ export const metadata: Metadata = {
   icons: { icon: "/logo.svg" },
 };
 
-// Runs before the first paint. The timeout shows the page anyway if the app's script never arrives.
-const holdAnimatedPage = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var c=document.documentElement.classList;c.add("anim-pending");setTimeout(function(){c.remove("anim-pending")},3000)}`;
+// Runs before the first paint. If the app's script is slow or never arrives, the timeout shows the page and marks it
+// late, so that a page already being read is not hidden again to animate it.
+const holdAnimatedPage = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var c=document.documentElement.classList;c.add("anim-pending");setTimeout(function(){if(c.contains("anim-pending")&&document.querySelector(".home")){window.animLate=true}c.remove("anim-pending")},3000)}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
