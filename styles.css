@@ -159,3 +159,26 @@ footer p { font-size:.8rem; margin-top:8px; max-width:320px; }
 .side a { color:var(--muted); text-underline-offset:4px; justify-self:start; border-left:2px solid transparent; padding-left:6px; }
 .side a[aria-current] { color:var(--violet); font-weight:600; border-color:var(--violet); }
 @media (max-width:860px) { .legal { grid-template-columns:1fr; gap:24px; } .side { position:static; margin:0; padding:20px 0 0; border-left:0; border-top:1px solid var(--line); gap:14px; } }
+
+/* Scroll-in animations, switched on by animate.js. translate and scale leave each element's own transform alone. */
+.anim:not(.spell) { transition:opacity .7s ease var(--d,0ms),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),scale .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),filter .8s ease var(--d,0ms),clip-path .9s cubic-bezier(.7,0,.2,1) var(--d,0ms); }
+.rise:not(.in) { opacity:0; translate:0 28px; }
+.lift:not(.in) { opacity:0; translate:0 110px; }
+.from-left:not(.in) { opacity:0; translate:-60px 0; }
+.from-right:not(.in) { opacity:0; translate:60px 0; }
+.focus:not(.in) { opacity:0; filter:blur(10px); }
+.grow { transform-origin:bottom; }
+.grow:not(.in) { scale:1 0; }
+.wipe { clip-path:inset(0); }
+.wipe:not(.in) { clip-path:inset(100% 0 0 0); }
+.word { display:inline-block; white-space:nowrap; }
+.letter { display:inline-block; transition:opacity .45s ease var(--d),translate .6s cubic-bezier(.2,.8,.2,1) var(--d); }
+.spell:not(.in) .letter { opacity:0; translate:0 -.45em; }
+
+/* Moving gradients. The loop ends on its first colour, so shifting by one tile repeats without a seam. */
+.btn:not(.dark):not(.line):not(.ghost), .plan:has(:checked) { background:linear-gradient(90deg,#5b3df5,#a95cf0,#ff8c9e,#ffb35c,#ff8c9e,#a95cf0,#5b3df5) 0 0/200% 100% border-box; animation:flow 6s linear infinite; }
+@keyframes flow { to { background-position:200% 0; } }
+@property --drift { syntax:"<percentage>"; inherits:false; initial-value:0%; }
+.glow { background:radial-gradient(circle at var(--drift) 0,#d63cf5,transparent 45%),radial-gradient(circle at calc(100% - var(--drift)) 0,#ffb35c,transparent 45%),radial-gradient(circle at 0 calc(45% + var(--drift) / 2),#4b2cf5,transparent 45%),radial-gradient(circle at 100% calc(75% - var(--drift) / 1.5),#ff9a4a,transparent 45%),#e6dcfb; animation:drift 6s ease-in-out infinite alternate; }
+@keyframes drift { to { --drift:75%; } }
+@media (prefers-reduced-motion:reduce) { .btn, .plan, .glow { animation:none !important; } }
