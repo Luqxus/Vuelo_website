@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "out",
+    "cleanUrls": true,
+    "ignore": [
+      "**/.*"
+    ],
+    "predeploy": [
+      "npm ci",
+      "npm run build"
+    ]
+  }
+}
