@@ -7,7 +7,7 @@ function animate(): () => void {
   const pending: { el: HTMLElement; delay: number }[] = [];
   const timers: number[] = [];
   const touched: HTMLElement[] = [];
-  const effects = ["anim", "in", "rise", "lift", "from-left", "from-right", "focus", "grow", "wipe", "spell"];
+  const effects = ["anim", "in", "rise", "lift", "from-left", "from-right", "focus", "wipe", "spell"];
 
   // Hides each match until it scrolls into view; siblings found together start one after another.
   const add = (selector: string, effect: string, step = 90, start = 0) => {
@@ -40,11 +40,10 @@ function animate(): () => void {
   add(".strip li", "focus", 140);
   add(".card, .mini, .bento article, .plan, details", "rise", 110);
   add(".money", "from-right", 140, 350);
-  add(".bars3 span", "grow", 140, 350);
   add(".idcard .shot", "lift", 0, 300);
   add(".block, .glow, .cta, .list", "wipe", 0);
   add(".block > div:first-child, .cta .wrap > div:first-child", "rise", 0, 350);
-  add(".slab, .glow .phone, .cta .phone", "lift", 0, 450);
+  add(".slab, .peek, .glow .phone, .cta .phone", "lift", 0, 450);
   add(".list li", "rise", 45, 250);
   add("footer > div:first-child", "rise", 0);
   add(".wordmark", "focus", 0, 200);
