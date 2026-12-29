@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Vuelo: every boarding pass and flight in one place",
-  description: "Vuelo keeps your boarding passes, follows your flights, finds fares and locks your passports in an encrypted vault.",
+  description: "Vuelo keeps your boarding passes, follows your flights live and locks your passports in an encrypted vault.",
   icons: { icon: "/logo.svg" },
 };
 
